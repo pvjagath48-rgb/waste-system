@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f6">
+  <meta name="description" content="A simple way to coordinate plastic waste collection and recycling in your community.">
+  <title>GreenLoop — Plastic collection, made simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <section id="auth-view" class="auth-shell">
+    <div class="auth-story">
+      <a class="brand brand-on-dark" href="/" aria-label="GreenLoop home">
+        <span class="brand-mark"><i class="bi bi-recycle"></i></span>
+        <span>greenloop<span class="brand-period">.</span></span>
+      </a>
+      <div class="story-content">
+        <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> A cleaner tomorrow starts here</span>
+        <h1>Small actions.<br><span>Lasting impact.</span></h1>
+        <p>Make plastic collection easier for your community. Request a pickup, follow its progress, and see the difference together.</p>
+        <div class="story-proof">
+          <div class="proof-icon"><i class="bi bi-globe-americas"></i></div>
+          <div><strong>Better waste habits,</strong><br><span>one collection at a time.</span></div>
+        </div>
+      </div>
+      <div class="story-bottom"><i class="bi bi-leaf"></i> Thoughtfully building a less wasteful world.</div>
+      <div class="story-orb story-orb-one"></div>
+      <div class="story-orb story-orb-two"></div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-panel-inner">
+        <div class="auth-mobile-brand">
+          <a class="brand" href="/"><span class="brand-mark"><i class="bi bi-recycle"></i></span><span>greenloop<span class="brand-period">.</span></span></a>
+        </div>
+        <div class="auth-heading">
+          <span class="eyebrow">YOUR COMMUNITY, IN MOTION</span>
+          <h2 id="auth-title">Welcome back</h2>
+          <p id="auth-subtitle">Sign in to pick up where you left off.</p>
+        </div>
+        <div class="auth-tabs" role="tablist" aria-label="Sign in or create an account">
+          <button type="button" class="auth-tab active" id="login-tab" role="tab" aria-selected="true">Sign in</button>
+          <button type="button" class="auth-tab" id="register-tab" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <form id="login-form" class="auth-form">
+          <label class="form-label" for="login-email">Email address</label>
+          <div class="input-wrap"><i class="bi bi-envelope"></i><input id="login-email" name="email" type="email" class="form-control" placeholder="you@example.com" autocomplete="email" required></div>
+          <div class="label-row"><label class="form-label" for="login-password">Password</label></div>
+          <div class="input-wrap"><i class="bi bi-lock"></i><input id="login-password" name="password" type="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required></div>
+          <button type="submit" class="btn btn-primary-green w-100 auth-submit"><span>Sign in</span><i class="bi bi-arrow-right"></i></button>
+          <p class="form-footnote"><i class="bi bi-shield-check"></i> Your account is protected with secure sign-in.</p>
+        </form>
+        <form id="register-form" class="auth-form d-none">
+          <label class="form-label" for="register-name">Full name</label>
+          <div class="input-wrap"><i class="bi bi-person"></i><input id="register-name" name="full_name" type="text" class="form-control" placeholder="Your name" maxlength="100" autocomplete="name" required></div>
+          <label class="form-label" for="register-email">Email address</label>
+          <div class="input-wrap"><i class="bi bi-envelope"></i><input id="register-email" name="email" type="email" class="form-control" placeholder="you@example.com" autocomplete="email" required></div>
+          <label class="form-label" for="register-phone">Phone <span class="optional-label">Optional</span></label>
+          <div class="input-wrap"><i class="bi bi-telephone"></i><input id="register-phone" name="phone" type="tel" class="form-control" placeholder="+1 555 000 0000" maxlength="30" autocomplete="tel"></div>
+          <label class="form-label" for="register-password">Password</label>
+          <div class="input-wrap"><i class="bi bi-lock"></i><input id="register-password" name="password" type="password" class="form-control" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required></div>
+          <button type="submit" class="btn btn-primary-green w-100 auth-submit"><span>Create account</span><i class="bi bi-arrow-right"></i></button>
+          <p class="form-footnote"><i class="bi bi-shield-check"></i> Account details stay private and protected.</p>
+        </form>
+        <div class="auth-error d-none" id="auth-error" role="alert"></div>
+        <p class="auth-support">Having trouble? Check your email confirmation or contact your system administrator.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-view" class="app-shell d-none">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand sidebar-brand" href="#" aria-label="GreenLoop dashboard">
+        <span class="brand-mark"><i class="bi bi-recycle"></i></span><span>greenloop<span class="brand-period">.</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a href="#overview" class="side-link active" data-section="overview"><i class="bi bi-grid-1x2"></i><span>Overview</span></a>
+        <a href="#requests" class="side-link" data-section="requests"><i class="bi bi-inboxes"></i><span id="request-nav-label">My requests</span><span class="nav-count d-none" id="request-count"></span></a>
+        <a href="#collectors" class="side-link d-none" id="collectors-nav" data-section="collectors"><i class="bi bi-people"></i><span>Collectors</span></a>
+        <a href="#reports" class="side-link d-none" id="reports-nav" data-section="reports"><i class="bi bi-bar-chart"></i><span>Reports</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="impact-card">
+          <div class="impact-spark"><i class="bi bi-stars"></i></div>
+          <strong>Every pickup counts</strong>
+          <p>Thank you for making your neighborhood a little greener.</p>
+          <span class="impact-leaf"><i class="bi bi-leaf-fill"></i></span>
+        </div>
+        <button id="logout-button" class="side-link sign-out-button"><i class="bi bi-box-arrow-left"></i><span>Sign out</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="mobile-menu" class="mobile-menu-button" type="button" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+        <div class="breadcrumb-label"><span>Workspace</span><i class="bi bi-chevron-right"></i><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-right">
+          <span class="today-label" id="today-label"></span>
+          <span class="avatar" id="user-avatar">G</span>
+          <div class="user-summary"><strong id="user-name">Welcome</strong><span id="user-role">Member</span></div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section id="section-overview" class="dashboard-section active">
+          <div class="welcome-row">
+            <div>
+              <span class="eyebrow" id="dashboard-eyebrow">YOUR COMMUNITY DASHBOARD</span>
+              <h1 id="dashboard-title">Good to have you here.</h1>
+              <p id="dashboard-subtitle">Here's the latest on your collection activity.</p>
+            </div>
+            <button type="button" id="new-request-button" class="btn btn-primary-green"><i class="bi bi-plus-lg"></i> New collection request</button>
+          </div>
+          <div class="metric-grid" id="metric-grid"></div>
+          <div class="dashboard-grid">
+            <article class="panel chart-panel">
+              <div class="panel-heading">
+                <div><span class="panel-kicker">COLLECTION ACTIVITY</span><h2>Waste collected</h2></div>
+                <span class="chart-period"><span class="live-dot"></span> Last 6 months</span>
+              </div>
+              <div class="chart-summary"><strong id="chart-total">0 kg</strong><span>collected in the past six months</span></div>
+              <div class="chart-wrap"><canvas id="collection-chart" aria-label="Plastic waste collected by month"></canvas></div>
+            </article>
+            <article class="panel recent-panel">
+              <div class="panel-heading">
+                <div><span class="panel-kicker">LATEST UPDATES</span><h2>Recent activity</h2></div>
+                <button class="text-link" type="button" data-go="requests">View all <i class="bi bi-arrow-up-right"></i></button>
+              </div>
+              <div id="recent-list" class="recent-list"></div>
+            </article>
+          </div>
+          <article class="panel spotlight-panel">
+            <div class="spotlight-icon"><i class="bi bi-recycle"></i></div>
+            <div class="spotlight-copy"><span class="panel-kicker">A LITTLE GOES A LONG WAY</span><h2>Good things grow when we work together.</h2><p>Keep plastic in the loop. Each collection helps build a cleaner, more thoughtful community.</p></div>
+            <div class="spotlight-decoration"><i class="bi bi-flower1"></i><i class="bi bi-leaf"></i></div>
+          </article>
+        </section>
+
+        <section id="section-requests" class="dashboard-section">
+          <div class="page-heading-row">
+            <div><span class="eyebrow">COLLECTION ACTIVITY</span><h1 id="requests-title">My requests</h1><p id="requests-description">Follow your collection requests from pickup to completion.</p></div>
+            <button type="button" id="requests-new-button" class="btn btn-primary-green"><i class="bi bi-plus-lg"></i> New request</button>
+          </div>
+          <article class="panel table-panel">
+            <div class="table-toolbar">
+              <div class="search-wrap"><i class="bi bi-search"></i><input id="request-search" type="search" class="form-control" placeholder="Search requests..." aria-label="Search collection requests"></div>
+              <select id="status-filter" class="form-select" aria-label="Filter by status"><option value="">All statuses</option><option value="pending">Pending</option><option value="assigned">Assigned</option><option value="in_progress">In progress</option><option value="collected">Collected</option><option value="cancelled">Cancelled</option></select>
+            </div>
+            <div class="table-responsive">
+              <table class="table request-table mb-0">
+                <thead><tr id="request-head-row"></tr></thead>
+                <tbody id="request-table-body"></tbody>
+              </table>
+            </div>
+            <div id="empty-requests" class="empty-state d-none"><span class="empty-icon"><i class="bi bi-inboxes"></i></span><strong>No collection requests yet</strong><p>When requests are submitted, they will appear here.</p></div>
+          </article>
+        </section>
+
+        <section id="section-collectors" class="dashboard-section">
+          <div class="page-heading-row">
+            <div><span class="eyebrow">YOUR COLLECTION TEAM</span><h1>Collectors</h1><p>Manage your collection team and create collector sign-in accounts.</p></div>
+          </div>
+          <div class="collector-layout">
+            <article class="panel collector-list-panel"><div class="panel-heading"><div><span class="panel-kicker">FIELD TEAM</span><h2>Active collectors</h2></div><span class="team-count" id="collector-count">0 members</span></div><div id="collector-list" class="collector-list"></div></article>
+            <article class="panel collector-form-panel">
+              <div class="panel-heading"><div><span class="panel-kicker">GROW YOUR TEAM</span><h2>Add a collector</h2></div><span class="form-heading-icon"><i class="bi bi-person-plus"></i></span></div>
+              <form id="collector-form" class="stacked-form">
+                <label class="form-label" for="collector-name">Full name</label><input class="form-control" id="collector-name" name="full_name" maxlength="100" required placeholder="Collector name">
+                <label class="form-label" for="collector-email">Email address</label><input class="form-control" id="collector-email" name="email" type="email" required placeholder="collector@example.com">
+                <label class="form-label" for="collector-phone">Phone <span class="optional-label">Optional</span></label><input class="form-control" id="collector-phone" name="phone" type="tel" maxlength="30" placeholder="Phone number">
+                <label class="form-label" for="collector-vehicle">Vehicle / team details <span class="optional-label">Optional</span></label><input class="form-control" id="collector-vehicle" name="vehicle" maxlength="80" placeholder="e.g. Van 04">
+                <label class="form-label" for="collector-password">Initial password</label><input class="form-control" id="collector-password" name="password" type="password" minlength="8" required placeholder="At least 8 characters">
+                <button class="btn btn-primary-green w-100" type="submit"><i class="bi bi-person-plus"></i> Create collector account</button>
+                <p class="form-footnote"><i class="bi bi-shield-check"></i> Share the initial password securely with your new collector.</p>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <section id="section-reports" class="dashboard-section">
+          <div class="page-heading-row">
+            <div><span class="eyebrow">MEASURE WHAT MATTERS</span><h1>Collection reports</h1><p>Review completed collections and export a date-filtered CSV report.</p></div>
+            <button type="button" id="download-report" class="btn btn-outline-green"><i class="bi bi-download"></i> Download CSV</button>
+          </div>
+          <div class="report-filter panel">
+            <div><label class="form-label" for="report-start">From</label><input class="form-control" type="date" id="report-start"></div>
+            <div><label class="form-label" for="report-end">To</label><input class="form-control" type="date" id="report-end"></div>
+            <div class="report-filter-note"><i class="bi bi-info-circle"></i> CSV includes request status, estimated weight and collected weight.</div>
+          </div>
+          <article class="panel table-panel">
+            <div class="panel-heading report-table-heading"><div><span class="panel-kicker">COLLECTION HISTORY</span><h2>Completed collections</h2></div></div>
+            <div class="table-responsive"><table class="table request-table mb-0"><thead><tr><th>Request</th><th>Citizen</th><th>Waste type</th><th>Collected</th><th>Collection date</th><th>Confirmation</th></tr></thead><tbody id="report-table-body"></tbody></table></div>
+            <div id="empty-reports" class="empty-state d-none"><span class="empty-icon"><i class="bi bi-bar-chart"></i></span><strong>No completed collections yet</strong><p>Completed collection reports will appear here.</p></div>
+          </article>
+        </section>
+
+        <footer class="app-footer"><span>© <span id="footer-year"></span> GreenLoop</span><span><i class="bi bi-leaf"></i> A cleaner community, together.</span></footer>
+      </div>
+    </main>
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+  </div>
+
+  <div class="modal fade" id="request-modal" tabindex="-1" aria-labelledby="request-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content request-modal-content">
+      <div class="modal-header"><div><span class="panel-kicker">LET'S GET IT COLLECTED</span><h2 class="modal-title" id="request-modal-title">New collection request</h2><p>Tell us what you have and where to pick it up.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <form id="request-form">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div><label class="form-label" for="waste-type">Type of plastic</label><select class="form-select" id="waste-type" name="waste_type" required><option value="">Select a waste type</option><option>PET bottles</option><option>Plastic bags</option><option>Packaging</option><option>Mixed plastics</option><option>Other</option></select></div>
+            <div><label class="form-label" for="quantity-kg">Approximate quantity</label><div class="quantity-input"><input class="form-control" id="quantity-kg" name="quantity_kg" type="number" min="0.01" max="100000" step="0.01" required placeholder="e.g. 5"><span>kg</span></div></div>
+            <div class="form-grid-full"><label class="form-label" for="collection-address">Collection address</label><textarea class="form-control" id="collection-address" name="address" rows="2" maxlength="400" required placeholder="Street address, neighborhood, city"></textarea><div class="location-tools"><button class="location-button" type="button" id="use-location"><i class="bi bi-crosshair"></i> Use my current location</button><span id="location-status">Location pin is optional</span></div><input type="hidden" name="latitude" id="latitude"><input type="hidden" name="longitude" id="longitude"></div>
+            <div class="form-grid-full"><label class="form-label" for="request-image">Photo of the plastic <span class="optional-label">Optional</span></label><label class="upload-box" for="request-image"><span class="upload-icon"><i class="bi bi-cloud-arrow-up"></i></span><span><strong id="request-image-name">Choose an image to upload</strong><small>JPG, PNG or WebP · Max 5 MB</small></span><i class="bi bi-plus-lg upload-plus"></i></label><input class="visually-hidden" id="request-image" type="file" accept="image/jpeg,image/png,image/webp"><div class="image-preview d-none" id="request-image-preview"></div></div>
+            <div class="form-grid-full"><label class="form-label" for="request-notes">Collection notes <span class="optional-label">Optional</span></label><textarea class="form-control" id="request-notes" name="notes" rows="2" maxlength="1000" placeholder="Helpful directions or pickup instructions"></textarea></div>
+          </div>
+          <div class="modal-form-error d-none" id="request-form-error" role="alert"></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary-green"><i class="bi bi-send"></i> Submit request</button></div>
+      </form>
+    </div></div>
+  </div>
+
+  <div class="modal fade" id="collection-modal" tabindex="-1" aria-labelledby="collection-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content request-modal-content">
+      <div class="modal-header"><div><span class="panel-kicker">FINISH THIS COLLECTION</span><h2 class="modal-title" id="collection-modal-title">Record collection</h2><p id="collection-request-summary"></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <form id="collection-form">
+        <div class="modal-body"><input type="hidden" id="collection-request-id">
+          <label class="form-label" for="collected-quantity">Actual quantity collected</label><div class="quantity-input"><input class="form-control" id="collected-quantity" type="number" min="0.01" max="100000" step="0.01" required placeholder="e.g. 4.5"><span>kg</span></div>
+          <label class="form-label mt-3" for="confirmation-image">Collection confirmation photo</label><label class="upload-box" for="confirmation-image"><span class="upload-icon"><i class="bi bi-camera"></i></span><span><strong id="confirmation-image-name">Choose a confirmation image</strong><small>JPG, PNG or WebP · Max 5 MB</small></span><i class="bi bi-plus-lg upload-plus"></i></label><input class="visually-hidden" id="confirmation-image" type="file" accept="image/jpeg,image/png,image/webp" required>
+          <div class="image-preview d-none" id="confirmation-image-preview"></div><div class="modal-form-error d-none" id="collection-form-error" role="alert"></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary-green"><i class="bi bi-check2-circle"></i> Complete collection</button></div>
+      </form>
+    </div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
